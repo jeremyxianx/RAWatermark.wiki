@@ -77,7 +77,7 @@ def quantile_finder(ecdf, fpr, delta, vali_size):
     return range_search[np.argmin(np.abs(ecdf(range_search) - value_to_find))]
 
 fpr = 0.1    
-threshold = quantile_finder(ECDF_for_watermarked_images, fpr, delta)
+threshold = quantile_finder(ECDF_for_watermarked_images, fpr, delta, vali_size)
 ```
 - `delta` is the probability that the resulting by fpr by using the above threshold is larger than fpr. 
 - `vali_size` is the size of the `your_image_set_to_be_watermarked` used to calculate the ECDF. 
